@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>潘吳府喜宴現場流程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: a sticky status bar (clock, what is happening now, what is next) above a person-filtered timeline; details fold under each time slot. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --surface2:#eef0f5; --ink:#1b2130; --muted:#5a6477; --line:#dde1e9;
+  --accent:#a3304f; --accent-ink:#ffffff; --accent-soft:#f9e7ed;
+  --warn:#7a4e00; --warn-soft:#fdf0d2;
+  --ok:#1d6b4a; --ok-soft:#dff3e8;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10131a; --surface:#1a1f29; --surface2:#232937; --ink:#eceff5; --muted:#9ba5b8; --line:#2d3544;
+    --accent:#f08aa6; --accent-ink:#2a0f19; --accent-soft:#3b212b;
+    --warn:#f2c26b; --warn-soft:#3a2f14;
+    --ok:#6fd1a2; --ok-soft:#173528; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10131a; --surface:#1a1f29; --surface2:#232937; --ink:#eceff5; --muted:#9ba5b8; --line:#2d3544;
+  --accent:#f08aa6; --accent-ink:#2a0f19; --accent-soft:#3b212b;
+  --warn:#f2c26b; --warn-soft:#3a2f14;
+  --ok:#6fd1a2; --ok-soft:#173528; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tn{font-variant-numeric:tabular-nums}
+
+/* top */
+.top{padding-top:20px}
+.top h1{font-size:1.5rem;line-height:1.25;margin:0;font-weight:700;text-wrap:balance}
+.top .sub{color:var(--muted);margin:4px 0 0;font-size:.9rem}
+.who-lab{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin:18px 0 6px;font-weight:500}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.chips.wrapchips{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:40px;font-size:.95rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.me{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.me b{font-size:1.05rem}
+.me p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.copy{margin-left:8px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:2px 10px;font-size:.85rem}
+
+details.set{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.set>summary{padding:12px 14px;cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.set>summary::after{content:"展開";color:var(--muted);font-size:.85rem}
+details.set[open]>summary::after{content:"收合"}
+.setbody{padding:4px 14px 14px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.row label{display:flex;gap:8px;align-items:center;min-height:36px}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+select,input[type=time]{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:38px}
+.btn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 14px;min-height:40px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+.sep{border:0;border-top:1px solid var(--line);margin:2px 0}
+
+.seg{display:flex;gap:4px;background:var(--surface2);border-radius:12px;padding:4px;margin-top:16px}
+.segb{flex:1;border:0;background:transparent;border-radius:9px;padding:10px;font-weight:500;min-height:44px}
+.segb[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pcard{text-align:left;display:grid;gap:2px;align-content:start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:84px}
+.pcard b{font-size:1.05rem}.pcard span{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.pcard i{font-style:normal;font-size:.78rem;color:var(--accent);font-weight:700}
+.me .chg{float:right;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:6px 14px;min-height:38px}
+/* sticky now bar */
+.now{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:14px -16px 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.now .in{max-width:760px;margin:0 auto;display:grid;gap:4px}
+.now .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.clock{font-size:1.7rem;font-weight:700;line-height:1.1}
+.simtag{font-size:.75rem;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:1px 8px;margin-left:8px;font-weight:500;vertical-align:middle}
+.cd{color:var(--muted);font-size:.85rem}
+.st{display:flex;gap:8px;align-items:baseline;min-width:0}
+.st .k{flex:none;font-size:.75rem;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:1px 8px}
+.st .k.live{background:var(--accent);color:var(--accent-ink)}
+.st .k.nx{background:var(--surface2);color:var(--muted)}
+.st .v{min-width:0;overflow-wrap:anywhere;font-size:.95rem}
+.st .v b{font-weight:700}
+.prog{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);width:0}
+
+/* alerts */
+#alerts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:40;display:grid;gap:8px;
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));pointer-events:none}
+.al{pointer-events:auto;max-width:560px;width:100%;margin:0 auto;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.3);display:grid;gap:6px}
+.al .t{font-weight:700;font-size:1.1rem;line-height:1.35}
+.al .b{font-size:.95rem;opacity:.95;overflow-wrap:anywhere}
+.al button{justify-self:end;border:0;background:var(--accent-ink);color:var(--accent);border-radius:10px;padding:8px 18px;font-weight:700;min-height:40px}
+@media (prefers-reduced-motion:no-preference){.al{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(-12px);opacity:0}}}
+
+/* timeline */
+.grp{margin:26px 0 8px;font-size:.8rem;letter-spacing:.1em;color:var(--muted);font-weight:700;display:flex;gap:10px;align-items:center}
+.grp::after{content:"";flex:1;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;margin:10px 0;scroll-margin-top:calc(var(--barh,120px) + env(safe-area-inset-top,0px) + 12px)}
+.tm{padding-top:12px;text-align:right;line-height:1.25}
+.tm b{display:block;font-size:1.05rem;font-weight:700}
+.tm span{color:var(--muted);font-size:.8rem}
+.bd{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hd{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.hd h3{margin:0;font-size:1.08rem;line-height:1.35;font-weight:700}
+.bg{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 8px;letter-spacing:.04em}
+.bg.live{background:var(--accent);color:var(--accent-ink)}
+.bg.next{background:var(--accent-soft);color:var(--accent)}
+.bg.past{background:var(--surface2);color:var(--muted)}
+.bg.warn{background:var(--warn-soft);color:var(--warn)}
+.sum{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.ev.live .bd{border:2px solid var(--accent);background:var(--surface)}
+.ev.live .tm b{color:var(--accent)}
+.ev.next .bd{border-style:dashed;border-color:var(--accent)}
+.ev.past .bd{background:transparent}
+.ev.past .hd h3,.ev.past .sum,.ev.past .tm{opacity:.55}
+.ev.dim .bd{background:transparent;padding:8px 14px}
+.ev.dim .hd h3{font-size:.98rem;font-weight:500;color:var(--muted)}
+.ev.dim .tm{padding-top:8px}
+.mine{margin-top:10px;background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.mine .lab{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
+.mine ul{margin:0;padding-left:1.1em}
+.mine li{font-size:1.02rem;font-weight:500}
+ul.tasks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+ul.tasks li{display:grid;grid-template-columns:minmax(4.2em,auto) minmax(0,1fr);gap:4px 10px;font-size:.95rem}
+ul.tasks .w{font-weight:700;color:var(--accent);overflow-wrap:anywhere}
+.ev details{margin-top:10px}
+.ev details>summary{cursor:pointer;color:var(--muted);font-size:.88rem;padding:4px 0;list-style:none}
+.ev details>summary::before{content:"＋ "}
+.ev details[open]>summary::before{content:"－ "}
+.ev details h4{margin:10px 0 4px;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+.ev details ol,.ev details ul.pl{margin:0;padding-left:1.3em;font-size:.93rem}
+.ev details li{margin:2px 0}
+.note{margin-top:8px;font-size:.88rem;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 10px}
+
+/* info sections */
+.sec{margin-top:34px}
+.sec h2{font-size:1.15rem;margin:0 0 10px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin:4px 0;font-size:.95rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card h3{margin:0 0 6px;font-size:.95rem}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:.93rem;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.todo li{color:var(--ink)}
+.jump{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:12px 20px;box-shadow:0 6px 20px rgba(0,0,0,.28);min-height:46px}
+.foot{margin-top:30px;color:var(--muted);font-size:.8rem}
+@media (max-width:420px){.ev{grid-template-columns:50px minmax(0,1fr);gap:8px}.tm b{font-size:.98rem}.clock{font-size:1.5rem}}
+</style>
+
+<div id="errbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;padding:10px 16px;font-size:13px;overflow-wrap:anywhere"></div>
+<div id="alerts" role="alert" aria-live="assertive"></div>
+<div class="wrap">
+  <div class="top">
+    <h1>潘吳府喜宴　現場流程</h1>
+    <p class="sub">2026/12/12（六）・潘彥廷 ＆ 吳鈺釩・漢來大飯店 9 樓金銀廳・12:00 入席、12:30 開場</p>
+
+    <div class="seg" role="group" aria-label="檢視方式"><button class="segb" id="tabMaster" type="button" aria-pressed="true">總表</button><button class="segb" id="tabStaff" type="button" aria-pressed="false">工作人員</button></div>
+    <div id="picker" hidden>
+      <div class="who-lab">請選擇你是誰</div>
+      <div class="grid" id="pgrid"></div>
+      <div class="who-lab">廠商</div>
+      <div class="grid" id="pgrid2"></div>
+    </div>
+    <div class="me" id="me"></div>
+
+    <details class="set" id="setPanel">
+      <summary>提醒設定與時間模擬</summary>
+      <div class="setbody">
+        <div class="row">
+          <label>提前提醒
+            <select id="lead">
+              <option value="0">只在開始時</option>
+              <option value="3">3 分鐘前</option>
+              <option value="5">5 分鐘前</option>
+              <option value="10">10 分鐘前</option>
+              <option value="15">15 分鐘前</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="optBanner" checked>畫面跳出提醒</label>
+          <label><input type="checkbox" id="optSound" checked>聲音與震動</label>
+          <label><input type="checkbox" id="optNotify">系統通知</label>
+          <label><input type="checkbox" id="optWake">保持螢幕不關閉</label>
+        </div>
+        <div class="row">
+          <button class="btn pri" id="testBtn" type="button">測試提醒</button>
+          <span class="hint" id="permHint"></span>
+        </div>
+        <p class="hint">提醒只在這個網頁開著時運作。現場請保持網頁在前景並開啟「保持螢幕不關閉」，手機請關閉靜音。「總表」模式會提醒每一個時段；「工作人員」只提醒選定那個人的時段。</p>
+        <hr class="sep">
+        <div class="row">
+          <label>模擬時間 <input type="time" id="simTime" value="10:20" step="60"></label>
+          <label>速度
+            <select id="simSpeed">
+              <option value="1">1 倍（真實）</option>
+              <option value="10">10 倍</option>
+              <option value="60" selected>60 倍</option>
+            </select>
+          </label>
+          <button class="btn" id="simGo" type="button">開始模擬</button>
+          <button class="btn" id="simStop" type="button" hidden>結束模擬</button>
+        </div>
+        <p class="hint">婚禮前用來預覽現場畫面與提醒。婚禮當天打開網頁會自動依手機時間運作，不需要設定。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="now" id="nowbar">
+    <div class="in">
+      <div class="r1"><div><span class="clock tn" id="clock">--:--:--</span><span class="simtag" id="simtag" hidden>模擬中</span></div><div class="cd" id="cd"></div></div>
+      <div class="st" id="stNow"></div>
+      <div class="st" id="stNext"></div>
+      <div class="prog" id="progWrap" hidden><i id="prog"></i></div>
+    </div>
+  </div>
+
+  <main id="tl"></main>
+
+  <div class="sec">
+    <h2>現場備品與攜帶物品</h2>
+    <div class="two">
+      <div class="card"><h3>新人攜帶</h3><ul>
+        <li>婚紗相本、婚紗大框</li><li>捧花、胸花（1+4）</li><li>位上禮</li><li>二進禮物 50 份</li><li>禮物 ×3</li></ul></div>
+      <div class="card"><h3>新人資訊</h3>
+        <dl class="kv"><dt>桌數</dt><dd>18 桌（含主桌）</dd><dt>禮服</dt><dd>文定 1、白紗 1、晚禮服 2（金粉、水藍色）</dd><dt>西裝</dt><dd>1 套</dd>
+        <dt>男方主婚人</dt><dd>潘明道、鄭慶芳</dd><dt>女方主婚人</dt><dd>吳文焜、王恩錡</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>婚俗提醒</h2>
+    <div class="card"><ul>
+      <li><b>屬虎、屬豬的親友，婚禮當日請勿進入新娘房。</b>拜別時也請在房外等候。</li>
+      <li>入門禮不安排跨火盆、踩瓦片。禮車禮為丟扇子與米篩，不潑水。</li>
+      <li>丟扇子、米篩、花童持蘋果等為後來補充的做法，細節與飯店動線仍須確認。</li></ul></div>
+  </div>
+
+  <div class="sec">
+    <h2>兩份文件有出入，現場前請確認</h2>
+    <div class="card todo"><ul>
+      <li>賓客進場時段：PDF 寫 11:30–12:36，Word 寫 12:00 入席、12:30 開場。本頁以 12:30 開場為準。</li>
+      <li>09:40 這一段：Word 寫新郎搭禮車繞飯店一圈再由伴娘捧柑迎接，PDF 沒有這一步，三圈繞行在 10:45。</li>
+      <li>戴金飾：PDF 寫「新郎媽媽幫鈺釩戴手環」又寫「新娘媽媽幫鈺釩戴手環」，似乎重複。女方金飾（項鍊、手環、耳環）也標示待確認。</li>
+      <li>成長影片前「椅子轉向」，PDF 原文為「應募」，推測是螢幕方向。</li>
+      <li>謝客結束時間文件沒有寫，本頁暫以 15:15 計算。</li>
+      <li>陳把迪（餐盒暨機動）、楊婉暄（女方好命婆／收禮）在 Word 沒有列出明確時段，本頁只顯示他們的角色。</li></ul></div>
+  </div>
+
+  <div class="sec">
+    <h2>廠商與聯絡</h2>
+    <div class="card">
+      <dl class="kv">
+        <dt>總招待</dt><dd>吳艾穠　<span class="tn">0975786582</span><button class="copy" type="button" data-copy="0975786582">複製</button></dd>
+        <dt>主持</dt><dd>盈蓉</dd>
+        <dt>平面／動態</dt><dd>阿喬－貳捌影像</dd>
+        <dt>新秘</dt><dd>美月</dd>
+        <dt>禮服</dt><dd>點精品</dd>
+        <dt>場域</dt><dd>漢來大飯店</dd>
+        <dt>工作統籌</dt><dd>吳艾穠、吳懷笙</dd>
+        <dt>時間掌控</dt><dd>大阿姨、二阿姨</dd>
+        <dt>金飾保管</dt><dd>大阿姨</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="foot">資料來源：「12/12 婚禮親友工作分配暨儀式流程表」Word 檔與盈蓉 12/01 製表的流程 PDF（v4）。</p>
+</div>
+<button class="jump" id="jump" type="button" hidden>回到現在</button>
+
+<script>
+window.addEventListener('error',function(e){var b=document.getElementById('errbar');if(b){b.hidden=false;b.textContent='頁面發生錯誤，請截圖給我：'+(e.message||'')+' (行 '+(e.lineno||'?')+')'}});
+</script>
+<script>
+(function(){
+'use strict';
+var WED='2026-12-12';
+var PEOPLE=[
+ {id:'新人',role:'新郎潘彥廷・新娘吳鈺釩',g:1},
+ {id:'吳艾穠',role:'總招待・伴娘・主要工作統籌（手機 0975786582）',g:1},
+ {id:'吳懷笙',role:'主要工作統籌・伴郎・房門與房卡・禮品',g:1},
+ {id:'陳道祈',role:'伴郎・儐相・禮車計時',g:1},
+ {id:'吳詢依',role:'婚鞋・男花童引導及備品・儐相',g:1},
+ {id:'鍾明君',role:'招待助手・拜別助手',g:1},
+ {id:'蘇純誼',role:'拜別助手・類婚紗協助伴娘',g:1},
+ {id:'陳把迪',role:'餐盒暨機動助手（文件未列出時段任務）',g:1},
+ {id:'大阿姨',role:'金飾保管・時間掌控人・主桌',g:1},
+ {id:'二阿姨',role:'時間掌控人・全家福集合',g:1},
+ {id:'小阿姨',role:'好命婆・女方收禮・扇子與米篩',g:1},
+ {id:'楊婉暄',role:'女方好命婆・收禮',g:1},
+ {id:'潘政華',role:'司機・男方招待',g:1},
+ {id:'林怡彣',role:'男方收禮',g:1},
+ {id:'男方媽媽',role:'清點儀式物品・替新娘戴金飾',g:1},
+ {id:'雙方家長',role:'雙方主婚人與家人',g:1},
+ {id:'花童',role:'男花童一位；花童一對（予晞、翊宸）',g:1},
+ {id:'主持盈蓉',role:'主持',g:2},
+ {id:'攝影阿喬',role:'平面・動態（貳捌影像）',g:2},
+ {id:'新秘美月',role:'新秘',g:2},
+ {id:'漢來飯店',role:'場地・小管家・湯圓與甜茶',g:2}
+];
+function T(w,t){return {w:w,t:t}}
+var EV=[
+{id:'e1',g:'上午・文定',s:'06:30',e:'08:15',t:'新娘準備、文定造型',sum:'08:15 前完成文定造型',
+ tasks:[T(['吳艾穠'],'協助新娘早餐、私人物品、禮服及房卡；08:15 前完成文定造型'),T(['新秘美月'],'文定造型（08:15 前完成）'),T(['新人'],'新娘用早餐、做文定造型')]},
+{id:'e2',g:'上午・文定',s:'08:15',e:'08:45',t:'新郎抵達、搬運禮品',sum:'搬運六禮／十二禮到九樓並清點交接',
+ tasks:[T(['吳懷笙','陳道祈'],'搬運六禮／十二禮、喜餅、聘金、首尾禮、金飾至九樓；清點交接'),T(['大阿姨'],'金飾保管，清點交接金飾'),T(['新人'],'新郎抵達飯店')],
+ items:['喜餅：中式 12 盒、西式 12 盒','聘金：小聘（紅包袋）','金飾　女：項鍊、手環、耳環（待確認）；男：項鍊、領帶夾','香燭禮炮、六色糖','首尾禮（紅包袋）']},
+{id:'e3',g:'上午・文定',s:'08:45',e:'09:00',t:'廳外集合、親友入席',sum:'08:45 廳外集合，引導雙方家長及喝茶親友入席',
+ tasks:[T(['吳懷笙'],'禮品負責；確認甜茶、紅包、戒指、金飾、高腳椅及圓凳都備妥'),T(['漢來飯店'],'引導入席（漢來／親友）'),T(['主持盈蓉'],'引導雙方家長與親友見面致意；女方親友就觀禮席、喝茶親友就位'),T(['雙方家長'],'08:45 廳外集合，依引導入席')]},
+{id:'e4',g:'上午・文定',s:'09:00',e:'09:30',t:'文定儀式',sum:'改口茶、交聘、戴金飾、交換戒指',
+ tasks:[T(['小阿姨'],'好命婆：牽新娘進場；協助女方紅包、遞茶、收茶杯、交聘'),T(['男方媽媽'],'接受奉茶；替鈺釩戴項鍊、手環、耳環'),T(['雙方家長'],'男方爸爸、媽媽、姑姑、堂哥、堂嫂接受改口茶；主婚人依主持人指示替新人戴金飾；新娘媽媽替彥廷戴項鍊、領帶夾'),T(['大阿姨'],'金飾保管，戴金飾時備妥交付'),T(['主持盈蓉'],'主持，依序引導流程'),T(['新人'],'新娘奉改口茶；交聘；新娘坐高腳椅踩圓凳；交換金戒指（新娘幫新郎戴，再新郎幫新娘戴）'),T(['攝影阿喬'],'全程拍攝，戴金飾時合照')],
+ steps:['新娘由好命婆（小阿姨）牽進場','奉改口茶，共 6 位：爸爸、媽媽、姑姑、堂哥、堂嫂、新郎（女方紅包由小阿姨處理）','進行交聘儀式（紅包袋）','新娘上坐高腳椅，踩圓凳','見面禮：雙方主婚人分別替新人戴上金飾、合照','新人交換戒指（金戒指一對）','儀式圓滿、大合照、清點儀式物品（男方媽媽）、親友吃湯圓'],
+ items:['首尾禮　男方：衣服、褲子、外套、鞋子、皮夾、apple watch','首尾禮　女方：帽子、耳環、項鍊、襯衫、裙子、鞋子','飯店備：湯圓 15 份、甜茶 8 杯']},
+{id:'e5',g:'上午・文定',s:'09:30',e:'09:40',t:'文定大合照',sum:'新人與雙方父母、女方家人、男方家人合照',
+ tasks:[T(['主持盈蓉'],'集合雙方父母及家人'),T(['男方媽媽','二阿姨'],'清點儀式物品，協助收妥'),T(['雙方家長'],'與新人合照'),T(['新人'],'與雙方家人合照'),T(['攝影阿喬'],'拍攝大合照')]},
+{id:'e6',g:'上午・文定',s:'09:40',e:'10:10',t:'新娘換白紗、迎娶前置',sum:'換白紗與妝髮（完整 30 分鐘）；10:10 前完成捧柑迎接新郎',
+ tasks:[T(['新秘美月'],'白紗妝髮、佩戴頭紗（完整 30 分鐘）'),T(['新人'],'新娘換白紗、調整妝髮、戴頭紗；新郎整理服裝'),T(['吳艾穠'],'持喜盤（兩顆柑橘）迎接新郎，10:10 前完成；新郎輕摸柑橘、致贈紅包'),T(['吳懷笙','陳道祈'],'同步準備闖關用品、捧花'),T(['漢來飯店'],'備湯圓 15 份、甜茶 8 杯（甜茶文定使用），協助分送湯圓')],
+ notes:['Word 另寫「新郎搭禮車繞飯店一圈後返回」，PDF 沒有這一步，請確認。']},
+{id:'e7',g:'上午・迎娶與進房',s:'10:10',e:'10:20',t:'愛妻宣言',sum:'須在 10:25 前完成，避免延誤拜別',zodiac:1,
+ tasks:[T(['吳艾穠'],'伴娘主持愛妻宣言並控時，10:25 前完成；準備宣言板、筆'),T(['吳懷笙','陳道祈'],'房外協助新郎；持捧花交給新郎'),T(['新人'],'新郎完成愛妻宣言後進房')]},
+{id:'e8',g:'上午・迎娶與進房',s:'10:20',e:'10:25',t:'新郎進新娘房',sum:'獻捧花、穿婚鞋；須等宣言完成才進房',zodiac:1,
+ tasks:[T(['吳懷笙'],'房門；門口提醒生肖禁忌'),T(['吳詢依'],'婚鞋預先放妥'),T(['新人'],'新郎獻捧花、幫新娘穿婚鞋')]},
+{id:'e9',g:'上午・迎娶與進房',s:'10:25',e:'10:40',t:'拜別',sum:'先合照，再拜別、擁抱，父母替新娘蓋頭紗',zodiac:1,
+ tasks:[T(['鍾明君','蘇純誼'],'拜別助手：整理新娘房內拜別空間，備跪墊（沒有就用抱枕）、衛生紙'),T(['雙方家長'],'先與新人合照，再拜別、擁抱；女方父母替新娘蓋頭紗'),T(['攝影阿喬'],'拜別前先合照，保持妝容完整；事前整理空間讓畫面好看'),T(['新人'],'合照、拜別、擁抱父母；新娘手持捧花、讓父母蓋頭紗')],
+ notes:['屬虎、屬豬的親友請在房外等候。']},
+{id:'e10',g:'上午・迎娶與進房',s:'10:40',e:'10:45',t:'下樓上禮車',sum:'整理裙襬，搭電梯到上車處',
+ tasks:[T(['吳懷笙'],'帶房卡感應電梯'),T(['吳艾穠','小阿姨'],'扇子／米篩：依家長確認的方式執行丟扇子與米篩禮（不潑水）'),T(['漢來飯店'],'協助動線'),T(['攝影阿喬'],'先就位'),T(['新人'],'整理裙襬、搭電梯、上車')],
+ notes:['親友協助裙襬；事前先確認禮車座位。']},
+{id:'e11',g:'上午・迎娶與進房',s:'10:45',e:'11:05',t:'禮車繞飯店 3 圈',sum:'完成三圈後回大門，再移動到電梯',
+ tasks:[T(['潘政華'],'司機；事前試走'),T(['陳道祈'],'隨車計時、記圈數；聯絡飯店接車'),T(['攝影阿喬'],'隨車或定點拍攝（事先確認）'),T(['新人'],'乘禮車繞行三圈')],
+ notes:['每圈以安全及不超時為原則。']},
+{id:'e12',g:'上午・迎娶與進房',s:'11:05',e:'11:15',t:'新人進房、吃湯圓',sum:'男花童持喜盤（兩顆蘋果）迎接，新郎掀頭紗',zodiac:1,
+ tasks:[T(['花童'],'男花童一位，持喜盤（兩顆蘋果）迎接'),T(['吳詢依'],'引導及備品（喜盤、紅包一份）'),T(['吳懷笙'],'房門；協助電梯、房門引導'),T(['漢來飯店'],'湯圓（漢來／小管家）：一碗送新娘房（新人專用），另備一碗'),T(['雙方家長'],'家長陪同'),T(['新人'],'新娘摸蘋果、給一份紅包；新郎掀頭紗；共食湯圓')],
+ notes:['不安排跨火盆、踩瓦片。']},
+{id:'e13',g:'上午・迎娶與進房',s:'11:15',e:'11:25',t:'白紗大合照（九樓）',sum:'新人、雙方主婚人、親友大合照',
+ tasks:[T(['二阿姨'],'集合：熟悉雙方家人的親友提前集合'),T(['雙方家長'],'與新人、親友大合照'),T(['新人'],'大合照'),T(['攝影阿喬'],'拍攝')],
+ notes:['提前告知家人朋友拍攝時間。']},
+{id:'e14',g:'上午・迎娶與進房',s:'11:25',e:'11:40',t:'類婚紗拍攝',sum:'其他親友轉往宴會廳',
+ tasks:[T(['吳艾穠','蘇純誼'],'伴娘協助裙襬及隨身物品'),T(['新人'],'拍攝類婚紗'),T(['攝影阿喬'],'拍攝')]},
+{id:'e15',g:'午宴',s:'11:30',e:'12:30',t:'賓客進場、收禮',sum:'12:00 入席；場控與總招確認最終開場時間',
+ tasks:[T(['林怡彣'],'男方收禮'),T(['潘政華'],'男方招待'),T(['小阿姨','楊婉暄'],'女方收禮'),T(['吳艾穠'],'女方招待；與場控確認最終開場時間'),T(['鍾明君'],'協助招待'),T(['大阿姨','二阿姨'],'時間掌控'),T(['主持盈蓉'],'依賓客到齊狀況通知招待與收禮人員就位')],
+ steps:['分開收禮：男方、女方各一桌','開場原則：賓客滿九成、主桌人員到齊、重要賓客抵達'],
+ items:['音樂：迎賓音樂；婚紗輪播']},
+{id:'e15b',g:'午宴',s:'11:40',e:'12:30',t:'新娘回房整理、小管家帶進場',sum:'新娘回房整理，由小管家帶領進場',
+ tasks:[T(['新人'],'新娘回房整理，等小管家帶領進場'),T(['漢來飯店'],'小管家帶領新娘進場')]},
+{id:'e16',g:'午宴',s:'12:30',e:'12:50',t:'一次進場、開席',sum:'花童、儐相、家長、新人依序進場',
+ tasks:[T(['主持盈蓉'],'主持開場；播放開場影片'),T(['花童'],'花童一對（予晞＋翊宸）手提小花籃進場'),T(['陳道祈','吳艾穠'],'儐相一對進場'),T(['吳懷笙','吳詢依'],'儐相一對進場'),T(['雙方家長'],'男方主婚人進場；新郎＋新娘媽媽進場（走到中央轉身）；新娘爸爸帶新娘進場、交付儀式後女方主婚人進場'),T(['大阿姨'],'入主桌就座（主桌 10 位）'),T(['新人'],'新人步入禮堂、入席就座、開菜'),T(['攝影阿喬'],'拍攝進場')],
+ steps:['主持人開場','開場影片','花童一對（予晞＋翊宸）手提小花籃','男女儐相兩對（陳道祈＋吳艾穠）（吳懷笙＋吳詢依）','男方主婚人進場','新郎＋新娘媽媽進場（走到中央轉身）','新娘＋新娘爸爸進場，交付儀式，女方主婚人進場','新人步入禮堂，入席就座，開菜'],
+ items:['主桌 10 位　男方：新郎、爸爸、媽媽、姑姑','主桌 10 位　女方：新娘、爸爸、媽媽、大舅、二舅、大阿姨']},
+{id:'e17',g:'午宴',s:'12:50',e:'13:00',t:'美食饗宴',sum:'吃 1~2 道菜後上台（視現場狀況）',
+ tasks:[T(['主持盈蓉'],'正式上菜；視現場狀況請新人上台'),T(['新人'],'吃 1~2 道菜後上台')],items:['音樂：婚紗照輪播']},
+{id:'e18',g:'午宴',s:'13:00',e:'13:05',t:'香檳塔',sum:'定位、倒香檳，再移動到舞台中央',
+ tasks:[T(['新人'],'香檳塔前定位、倒香檳；移動至舞台中央'),T(['主持盈蓉'],'主持'),T(['攝影阿喬'],'拍攝')]},
+{id:'e19',g:'午宴',s:'13:05',e:'13:15',t:'總敬酒致謝',sum:'雙方家長上台，女方主婚人致詞',
+ tasks:[T(['雙方家長'],'上台；女方主婚人致詞；總敬酒＋一鞠躬；主婚人入席'),T(['新人'],'總敬酒＋一鞠躬；退場更換第二套禮服'),T(['主持盈蓉'],'主持')]},
+{id:'e20',g:'午宴',s:'13:15',e:'13:20',t:'捧花傳承',sum:'新人把捧花傳給妹妹吳艾穠',
+ tasks:[T(['新人'],'手持捧花退場，走到捧花得主身旁，傳遞捧花'),T(['吳艾穠'],'接受捧花（新人的妹妹）')],items:['捧花']},
+{id:'e21',g:'午宴',s:'13:20',e:'13:50',t:'新人更衣（第二套禮服）',sum:'新人同進同出；賓客享用美食',
+ tasks:[T(['新人'],'更換第二套禮服，同進同出')],items:['音樂：婚紗照輪播']},
+{id:'e22',g:'午宴',s:'13:50',e:'13:55',t:'二次進場',sum:'邀請賓客到走道兩側，發放小泡芙',
+ tasks:[T(['新人'],'邀請賓客至走道兩側；發放婚禮小物（小泡芙）後進場')],items:['二進禮物 50 份（小泡芙）']},
+{id:'e23',g:'午宴',s:'13:55',e:'14:00',t:'成長影片',sum:'新人入席，觀看成長影片',
+ tasks:[T(['新人'],'進場後入席，觀看成長影片'),T(['主持盈蓉'],'播放成長影片')],
+ notes:['進場前要把椅子轉向（PDF 原文「應募」，推測是螢幕方向）。']},
+{id:'e24',g:'午宴',s:'14:00',e:'14:10',t:'刮刮樂遊戲',sum:'每桌一位中獎，新人頒禮合影',
+ tasks:[T(['主持盈蓉'],'各桌發放刮刮卡，每桌一位中獎'),T(['新人'],'頒發禮品給得獎者並合影')],items:['禮物 ×18']},
+{id:'e25',g:'午宴',s:'14:10',e:'14:25',t:'逐桌敬酒',sum:'新人與主婚人一同逐桌敬酒',
+ tasks:[T(['新人','雙方家長'],'逐桌敬酒致意'),T(['攝影阿喬'],'拍攝')],items:['音樂：逐桌音樂；婚紗照輪播']},
+{id:'e26',g:'午宴',s:'14:25',e:'14:55',t:'新人更衣（第三套禮服）',sum:'新人退場更衣；賓客享用美食',
+ tasks:[T(['新人'],'退場更衣')]},
+{id:'e27',g:'午宴',s:'14:55',e:'15:15',t:'謝客',sum:'主持人結尾，圓滿賦歸（結束時間為估計）',
+ tasks:[T(['主持盈蓉'],'結尾，圓滿賦歸'),T(['新人','雙方家長'],'謝客')],items:['音樂：謝客音樂']}
+];
+var hm=function(x){var a=x.split(':');return (+a[0])*60+(+a[1])};
+EV.forEach(function(ev){ev.sm=hm(ev.s);ev.em=hm(ev.e)});
+EV.sort(function(a,b){return a.sm-b.sm||a.em-b.em});
+
+/* storage */
+function ld(k,d){try{var v=localStorage.getItem('wd_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem('wd_'+k,JSON.stringify(v))}catch(e){}}
+var S={mode:ld('mode','master'),person:ld('person',null),pid:'all',lead:ld('lead',5),banner:ld('banner',true),sound:ld('sound',true),notify:ld('notify',false),wake:ld('wake',false)};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* clock (real or simulated) */
+var sim=null; // {base:minutes, anchor:ms, speed}
+function nowSec(){
+  if(sim){return sim.base*60+((Date.now()-sim.anchor)/1000)*sim.speed}
+  var d=new Date();
+  var ymd=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  if(ymd!==WED) return null;
+  return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000;
+}
+function pad(n){return ('0'+n).slice(-2)}
+function clockStr(sec){sec=Math.floor(sec);return pad(Math.floor(sec/3600)%24)+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60)}
+function remain(sec){ if(sec<600){var m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+pad(s)} return Math.ceil(sec/60)+' 分鐘'}
+
+function involved(ev,pid){return pid==='all'||ev.tasks.some(function(t){return t.w.indexOf(pid)>-1})}
+function mine(ev,pid){return pid==='all'?[]:ev.tasks.filter(function(t){return t.w.indexOf(pid)>-1})}
+function stateOf(ev,n){ if(n===null) return 'f'; var m=n/60; if(m>=ev.em) return 'p'; if(m>=ev.sm) return 'l'; return 'f'}
+
+/* people chips */
+function applyMode(){
+  S.pid=(S.mode==='staff'&&S.person)?S.person:'all';
+  var picking=S.mode==='staff'&&!S.person;
+  $('picker').hidden=!picking; $('tl').hidden=picking;
+  $('tabMaster').setAttribute('aria-pressed',String(S.mode==='master'));
+  $('tabStaff').setAttribute('aria-pressed',String(S.mode==='staff'));
+}
+function buildPicker(){
+  function card(p){var c=EV.filter(function(e){return involved(e,p.id)}).length;
+    return '<button type="button" class="pcard" data-p="'+esc(p.id)+'"><b>'+esc(p.id)+'</b><span>'+esc(p.role)+'</span><i class="tn">'+c+' 個時段</i></button>'}
+  $('pgrid').innerHTML=PEOPLE.filter(function(p){return p.g===1}).map(card).join('');
+  $('pgrid2').innerHTML=PEOPLE.filter(function(p){return p.g===2}).map(card).join('');
+}
+function renderMe(){
+  var m=$('me');
+  if(S.mode==='master'){m.hidden=false;m.innerHTML='<b>總表</b><p>所有時段與每個人的任務。要只看自己的，請切到「工作人員」再選名字。</p>';return}
+  if(!S.person){m.hidden=true;return}
+  m.hidden=false;
+  var p=PEOPLE.filter(function(x){return x.id===S.person})[0]||{id:S.person,role:''};
+  var cnt=EV.filter(function(e){return involved(e,S.person)}).length;
+  m.innerHTML='<button class="chg" id="change" type="button">換人</button><b>'+esc(p.id)+'</b><p>'+esc(p.role)+'</p><p>共 '+cnt+' 個時段有你的任務'+(cnt===0?'。文件沒有列出你的時段，請看角色說明或洽總招待。':'')+'</p>';
+}
+
+/* timeline */
+var openSet={},closeSet={},lastSig='';
+function renderTL(first){
+  var n=nowSec(), pid=S.pid, out=[], lastG='';
+  var nextId=null;
+  if(n!==null){
+    var m=n/60;
+    for(var i=0;i<EV.length;i++){var ev=EV[i]; if(involved(ev,pid)&&ev.sm>m){nextId=ev.id;break}}
+  }
+  EV.forEach(function(ev){
+    var inv=involved(ev,pid), st=stateOf(ev,n);
+    if(ev.g!==lastG){out.push('<div class="grp">'+esc(ev.g)+'</div>');lastG=ev.g}
+    var cls='ev '+(st==='l'?'live':st==='p'?'past':'')+(ev.id===nextId?' next':'')+(inv?'':' dim');
+    var bad='';
+    if(n!==null){ if(st==='l')bad+='<span class="bg live">進行中</span>'; else if(ev.id===nextId)bad+='<span class="bg next">下一個</span>'; else if(st==='p')bad+='<span class="bg past">已結束</span>'}
+    if(ev.zodiac)bad+='<span class="bg warn">屬虎屬豬勿入房</span>';
+    var h='<section class="'+cls+'" id="ev-'+ev.id+'" data-id="'+ev.id+'"><div class="tm"><b class="tn">'+ev.s+'</b><span class="tn">'+ev.e+'</span></div><div class="bd"><div class="hd"><h3>'+esc(ev.t)+'</h3>'+bad+'</div>';
+    if(inv||pid==='all')h+='<p class="sum">'+esc(ev.sum)+'</p>';
+    var tasksHtml=function(list){return '<ul class="tasks">'+list.map(function(t){return '<li><span class="w">'+esc(t.w.join('、'))+'</span><span>'+esc(t.t)+'</span></li>'}).join('')+'</ul>'};
+    var inner='';
+    if(pid==='all'){
+      h+=tasksHtml(ev.tasks);
+    }else if(inv){
+      var mt=mine(ev,pid);
+      h+='<div class="mine"><div class="lab">'+esc(pid)+' 的任務</div><ul>'+mt.map(function(t){return '<li>'+esc(t.t)+'</li>'}).join('')+'</ul></div>';
+      var others=ev.tasks.filter(function(t){return t.w.indexOf(pid)<0});
+      if(others.length)inner+='<h4>其他人</h4>'+tasksHtml(others);
+    }
+    if(inv){
+      if(ev.steps)inner+='<h4>流程</h4><ol>'+ev.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>';
+      if(ev.items)inner+='<h4>備品與音樂</h4><ul class="pl">'+ev.items.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>';
+    }
+    if(inner){
+      var isOpen=openSet[ev.id]||(st==='l'&&!closeSet[ev.id]);
+      h+='<details data-id="'+ev.id+'"'+(isOpen?' open':'')+'><summary>'+(pid==='all'?'流程與備品':'其他人、流程與備品')+'</summary>'+inner+'</details>';
+    }
+    if(inv&&ev.notes)h+=ev.notes.map(function(x){return '<div class="note">'+esc(x)+'</div>'}).join('');
+    h+='</div></section>';
+    out.push(h);
+  });
+  $('tl').innerHTML=out.join('');
+}
+function sig(){
+  var n=nowSec();
+  return S.mode+'|'+S.person+'|'+S.pid+'|'+EV.map(function(e){return stateOf(e,n)}).join('')+'|'+(n===null?0:1)+'|'+(sim?'s':'');
+}
+
+/* top status bar */
+function renderBar(){
+  var n=nowSec();
+  $('simtag').hidden=!sim;
+  if(n===null){
+    $('clock').textContent='--:--:--';
+    var d=new Date(), w=new Date(2026,11,12), days=Math.ceil((w-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);
+    $('cd').textContent=days>0?('距離婚禮還有 '+days+' 天'):'婚禮已結束';
+    $('stNow').innerHTML='<span class="k nx">狀態</span><span class="v">婚禮當天會依手機時間自動標示進行中的流程</span>';
+    $('stNext').innerHTML='<span class="k nx">預覽</span><span class="v">在下方「提醒設定與時間模擬」可預覽現場畫面</span>';
+    $('progWrap').hidden=true; $('jump').hidden=true; return;
+  }
+  var m=n/60;
+  $('clock').textContent=clockStr(n);
+  $('cd').textContent=S.pid==='all'?'總表':S.pid;
+  $('jump').hidden=false;
+  var live=EV.filter(function(e){return m>=e.sm&&m<e.em});
+  var liveMine=live.filter(function(e){return S.pid!=='all'&&involved(e,S.pid)});
+  var shown=liveMine.length?liveMine:live;
+  if(shown.length){
+    var ev=shown[0], left=(ev.em-m)*60;
+    var lab=liveMine.length?'你現在':'進行中';
+    var txt='<b>'+esc(ev.t)+'</b>　還剩 '+remain(left);
+    if(S.pid!=='all'&&!liveMine.length)txt+='　（目前沒有你的任務）';
+    $('stNow').innerHTML='<span class="k live">'+lab+'</span><span class="v">'+txt+'</span>';
+    $('progWrap').hidden=false; $('prog').style.width=Math.min(100,Math.max(0,((m-ev.sm)/(ev.em-ev.sm))*100))+'%';
+  }else{
+    var first=EV[0], last=EV[EV.length-1];
+    $('stNow').innerHTML='<span class="k nx">現在</span><span class="v">'+(m<first.sm?'尚未開始':'流程已全部結束')+'</span>';
+    $('progWrap').hidden=true;
+  }
+  var nx=null;
+  for(var i=0;i<EV.length;i++){var e2=EV[i]; if(e2.sm>m&&involved(e2,S.pid)){nx=e2;break}}
+  if(nx){ $('stNext').innerHTML='<span class="k nx">'+(S.pid==='all'?'下一個':'你的下一個')+'</span><span class="v tn"><b>'+nx.s+'</b>　'+esc(nx.t)+'　'+remain((nx.sm-m)*60)+'後</span>'; }
+  else{ $('stNext').innerHTML='<span class="k nx">下一個</span><span class="v">沒有了</span>'; }
+}
+
+/* alerts */
+var fired={};
+var actx=null;
+function unlockAudio(){ try{ if(!actx){var C=window.AudioContext||window.webkitAudioContext; if(C)actx=new C()} if(actx&&actx.state==='suspended')actx.resume() }catch(e){} }
+document.addEventListener('pointerdown',unlockAudio,{once:false,passive:true});
+function beep(){
+  if(!S.sound)return;
+  try{ if(navigator.vibrate)navigator.vibrate([250,120,250,120,400]) }catch(e){}
+  try{
+    unlockAudio(); if(!actx)return;
+    var t0=actx.currentTime;
+    [[880,0],[660,0.28],[880,0.56]].forEach(function(p){
+      var o=actx.createOscillator(), g=actx.createGain();
+      o.type='sine'; o.frequency.value=p[0]; g.gain.setValueAtTime(0.0001,t0+p[1]);
+      g.gain.exponentialRampToValueAtTime(0.35,t0+p[1]+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+p[1]+0.24);
+      o.connect(g); g.connect(actx.destination); o.start(t0+p[1]); o.stop(t0+p[1]+0.26);
+    });
+  }catch(e){}
+}
+function showAlert(title,body){
+  if(S.banner){
+    var box=$('alerts');
+    var el=document.createElement('div'); el.className='al';
+    el.innerHTML='<div class="t">'+esc(title)+'</div>'+(body?'<div class="b">'+esc(body)+'</div>':'')+'<button type="button">知道了</button>';
+    el.querySelector('button').addEventListener('click',function(){el.remove()});
+    box.appendChild(el);
+    while(box.children.length>3)box.removeChild(box.firstChild);
+  }
+  beep();
+  if(S.notify){ try{ if('Notification' in window&&Notification.permission==='granted'){ new Notification(title,{body:body||'',tag:'wd-'+title}) } }catch(e){} }
+}
+function checkAlerts(){
+  var n=nowSec(); if(n===null)return;
+  if(S.mode==='staff'&&!S.person)return;
+  var win=Math.max(150,(sim?sim.speed:1)*3);
+  EV.forEach(function(ev){
+    if(!involved(ev,S.pid))return;
+    var list=[];
+    if(S.lead>0)list.push({k:'pre',at:ev.sm*60-S.lead*60});
+    list.push({k:'st',at:ev.sm*60});
+    list.forEach(function(x){
+      var key=S.pid+'|'+ev.id+'|'+x.k;
+      if(fired[key])return;
+      if(n>=x.at&&n-x.at<win){
+        fired[key]=1;
+        var mt=mine(ev,S.pid).map(function(t){return t.t}).join('；');
+        var body=mt||ev.sum;
+        var ttl=(x.k==='pre'?(S.lead+' 分鐘後 '+ev.s+'　'):('現在 '+ev.s+'　'))+ev.t;
+        showAlert(ttl,body);
+      } else if(n>=x.at+win){ fired[key]=1 }
+    });
+  });
+}
+
+/* tick */
+function tick(){
+  var s=sig();
+  if(s!==lastSig){lastSig=s;renderTL();renderMe()}
+  renderBar(); checkAlerts();
+  var h=$('nowbar').offsetHeight; document.documentElement.style.setProperty('--barh',h+'px');
+}
+setInterval(tick,1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){tick();if(S.wake&&wl===null)reqWake()}});
+
+/* events */
+function setMode(m){S.mode=m;sv('mode',m);fired={};applyMode();lastSig='';tick();window.scrollTo(0,0)}
+$('tabMaster').addEventListener('click',function(){setMode('master')});
+$('tabStaff').addEventListener('click',function(){setMode('staff')});
+$('pgrid').addEventListener('click',pick);$('pgrid2').addEventListener('click',pick);
+function pick(e){
+  var b=e.target.closest('.pcard'); if(!b)return;
+  S.person=b.getAttribute('data-p'); sv('person',S.person); fired={}; applyMode(); lastSig=''; tick();
+  window.scrollTo(0,0); if(nowSec()!==null)setTimeout(function(){jumpNow(true)},50);
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#change'))return;
+  S.person=null; sv('person',null); fired={}; applyMode(); lastSig=''; tick(); window.scrollTo(0,0);
+});
+$('tl').addEventListener('toggle',function(e){
+  var d=e.target; if(!d||d.tagName!=='DETAILS')return; var id=d.getAttribute('data-id');
+  if(d.open){openSet[id]=1;delete closeSet[id]}else{delete openSet[id];closeSet[id]=1}
+},true);
+function jumpNow(soft){
+  var n=nowSec(); if(n===null)return;
+  var m=n/60, t=null;
+  for(var i=0;i<EV.length;i++){var ev=EV[i]; if(involved(ev,S.pid)&&m>=ev.sm&&m<ev.em){t=ev;break}}
+  if(!t){for(var j=0;j<EV.length;j++){var e2=EV[j]; if(involved(e2,S.pid)&&e2.sm>m){t=e2;break}}}
+  if(!t)return;
+  var el=$('ev-'+t.id); if(el)el.scrollIntoView({behavior:soft?'auto':'smooth',block:'start'});
+}
+$('jump').addEventListener('click',function(){jumpNow(false)});
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-copy]'); if(!c)return;
+  var v=c.getAttribute('data-copy');
+  try{ navigator.clipboard.writeText(v).then(function(){c.textContent='已複製'},function(){c.textContent=v}) }catch(x){c.textContent=v}
+});
+
+/* settings */
+$('lead').value=String(S.lead);
+$('optBanner').checked=S.banner; $('optSound').checked=S.sound; $('optNotify').checked=S.notify; $('optWake').checked=S.wake;
+$('lead').addEventListener('change',function(){S.lead=+this.value;sv('lead',S.lead);fired={}});
+$('optBanner').addEventListener('change',function(){S.banner=this.checked;sv('banner',S.banner)});
+$('optSound').addEventListener('change',function(){S.sound=this.checked;sv('sound',S.sound);unlockAudio()});
+function permInfo(){
+  var t='';
+  if(S.notify){ if(!('Notification' in window))t='這個瀏覽器不支援系統通知，會使用畫面提醒。'; else if(Notification.permission==='denied')t='系統通知被封鎖，請在瀏覽器設定中允許，或使用畫面提醒。'; else if(Notification.permission==='granted')t='系統通知已開啟。'; }
+  $('permHint').textContent=t;
+}
+$('optNotify').addEventListener('change',function(){
+  S.notify=this.checked; sv('notify',S.notify);
+  if(S.notify){ try{ if('Notification' in window&&Notification.permission==='default'){Notification.requestPermission().then(permInfo,permInfo)} }catch(e){} }
+  permInfo();
+});
+var wl=null;
+function reqWake(){ try{ if(navigator.wakeLock){ navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})},function(){wl=null}) } }catch(e){} }
+function relWake(){ try{ if(wl){wl.release();wl=null} }catch(e){} }
+$('optWake').addEventListener('change',function(){S.wake=this.checked;sv('wake',S.wake);if(S.wake)reqWake();else relWake()});
+$('testBtn').addEventListener('click',function(){unlockAudio();showAlert('測試提醒　拜別 10:25','整理新娘房內拜別空間，備跪墊與衛生紙。看到這個畫面並聽到聲音，就表示提醒正常。')});
+$('simGo').addEventListener('click',function(){
+  var v=$('simTime').value||'10:20'; var a=v.split(':');
+  sim={base:(+a[0])*60+(+a[1]),anchor:Date.now(),speed:+$('simSpeed').value};
+  fired={}; $('simGo').textContent='重新開始'; $('simStop').hidden=false; unlockAudio(); lastSig=''; tick(); setTimeout(function(){jumpNow(false)},60);
+});
+$('simStop').addEventListener('click',function(){sim=null;fired={};$('simGo').textContent='開始模擬';$('simStop').hidden=true;lastSig='';tick()});
+
+buildPicker(); applyMode(); permInfo(); if(S.wake)reqWake();
+tick();
+if(nowSec()!==null)setTimeout(function(){jumpNow(true)},200);
+})();
+</script>
+
+</body></html>
